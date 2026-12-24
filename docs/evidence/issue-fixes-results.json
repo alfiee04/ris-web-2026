@@ -1,0 +1,220 @@
+{
+  "date": "24.12.2026",
+  "environment": "Проверочный локальный PostgreSQL 17, .NET SDK 8.0.408; не ПК студентки",
+  "build": "PASS",
+  "existingDbUpgrade": {
+    "before": {
+      "id": 100,
+      "number": "BR-1000",
+      "title": "Проверка обновления справочников",
+      "status": "InProgress",
+      "assignee_user_id": 2
+    },
+    "after": {
+      "id": 100,
+      "number": "BR-1000",
+      "title": "Проверка обновления справочников",
+      "status": "InProgress",
+      "assignee_user_id": 2
+    },
+    "existingPasswordHashesUnchanged": true,
+    "existingLoginWorks": true,
+    "guest401": true,
+    "foreignCashier403": true,
+    "invalidTransition409": true,
+    "passwordHash": {
+      "column_name": "password_hash",
+      "data_type": "character varying",
+      "character_maximum_length": 256
+    },
+    "roles": [
+      {
+        "code": "Administrator",
+        "name": "Администратор"
+      },
+      {
+        "code": "Cashier",
+        "name": "Кассир"
+      },
+      {
+        "code": "Manager",
+        "name": "Руководитель"
+      }
+    ],
+    "statuses": [
+      {
+        "code": "Cancelled",
+        "name": "Отменена"
+      },
+      {
+        "code": "Closed",
+        "name": "Билеты оформлены"
+      },
+      {
+        "code": "InProgress",
+        "name": "В обработке"
+      },
+      {
+        "code": "New",
+        "name": "Новая бронь"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "conname": "fk_bookings_booking_statuses_status",
+        "definition": "FOREIGN KEY (status) REFERENCES booking_statuses(code) ON DELETE RESTRICT"
+      },
+      {
+        "conname": "fk_users_roles_role",
+        "definition": "FOREIGN KEY (role) REFERENCES roles(code) ON DELETE RESTRICT"
+      }
+    ],
+    "negativeRole": "23503",
+    "negativeStatus": "23503",
+    "hashes": [
+      {
+        "login": "admin",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "cashier",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "cashier2",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "manager",
+        "length": 84,
+        "identity_v3_format": true
+      }
+    ]
+  },
+  "freshEfFromZero": {
+    "createdBookingId": 100,
+    "loginAndWorkflow": "PASS",
+    "seedHashesFormatBeforeInitialization": [
+      {
+        "login": "admin",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "cashier",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "cashier2",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "manager",
+        "length": 84,
+        "identity_v3_format": true
+      }
+    ],
+    "activeHashes": [
+      {
+        "login": "admin",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "cashier",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "cashier2",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "manager",
+        "length": 84,
+        "identity_v3_format": true
+      }
+    ]
+  },
+  "sqlSchemaAndSeed": {
+    "passwordHash": {
+      "column_name": "password_hash",
+      "data_type": "character varying",
+      "character_maximum_length": 256
+    },
+    "roles": [
+      {
+        "code": "Administrator",
+        "name": "Администратор"
+      },
+      {
+        "code": "Cashier",
+        "name": "Кассир"
+      },
+      {
+        "code": "Manager",
+        "name": "Руководитель"
+      }
+    ],
+    "statuses": [
+      {
+        "code": "Cancelled",
+        "name": "Отменена"
+      },
+      {
+        "code": "Closed",
+        "name": "Билеты оформлены"
+      },
+      {
+        "code": "InProgress",
+        "name": "В обработке"
+      },
+      {
+        "code": "New",
+        "name": "Новая бронь"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "conname": "fk_bookings_booking_statuses_status",
+        "definition": "FOREIGN KEY (status) REFERENCES booking_statuses(code) ON DELETE RESTRICT"
+      },
+      {
+        "conname": "fk_users_roles_role",
+        "definition": "FOREIGN KEY (role) REFERENCES roles(code) ON DELETE RESTRICT"
+      }
+    ],
+    "negativeRole": "23503",
+    "negativeStatus": "23503",
+    "hashes": [
+      {
+        "login": "admin",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "cashier",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "cashier2",
+        "length": 84,
+        "identity_v3_format": true
+      },
+      {
+        "login": "manager",
+        "length": 84,
+        "identity_v3_format": true
+      }
+    ],
+    "loginAfterDevelopmentActivation": "PASS",
+    "seedHashesReplacedByLocalPasswordHashes": true
+  }
+}

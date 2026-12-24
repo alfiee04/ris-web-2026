@@ -10,3 +10,5 @@
 | GET /api/users/cashiers | Да | 403 | 403 | 401 |
 | POST /api/auth/login | 200 при верных данных | 200 | 200 | 200 при верных данных |
 Коды ролей проверяются атрибутами Authorize, принадлежность записи — в BookingService.Find. Пароли хешируются PasswordHasher<User> при первом запуске Development. Cookie HttpOnly, SameSite Strict; CORS credentials только для localhost:5173, проверка Origin для изменения. Не используется v-html для данных пользователя.
+
+Коды ролей хранятся в таблице roles (PK code), users.role — внешний ключ. Статусы аналогично хранятся в booking_statuses, bookings.status — FK. REST и роли интерфейса не изменены.

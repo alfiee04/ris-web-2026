@@ -105,8 +105,6 @@ namespace backend.Migrations
                         {
                             t.HasCheckConstraint("ck_bookings_description", "char_length(btrim(description)) BETWEEN 10 AND 500");
 
-                            t.HasCheckConstraint("ck_bookings_status", "status IN ('New','InProgress','Closed','Cancelled')");
-
                             t.HasCheckConstraint("ck_bookings_title", "char_length(btrim(title)) BETWEEN 5 AND 80");
                         });
 
@@ -160,6 +158,46 @@ namespace backend.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Antrakt.Models.BookingStatus", b =>
+                {
+                    b.Property<string>("Code")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("name");
+
+                    b.HasKey("Code");
+
+                    b.ToTable("booking_statuses", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "New",
+                            Name = "Новая бронь"
+                        },
+                        new
+                        {
+                            Code = "InProgress",
+                            Name = "В обработке"
+                        },
+                        new
+                        {
+                            Code = "Closed",
+                            Name = "Билеты оформлены"
+                        },
+                        new
+                        {
+                            Code = "Cancelled",
+                            Name = "Отменена"
+                        });
+                });
+
             modelBuilder.Entity("Antrakt.Models.Event", b =>
                 {
                     b.Property<int>("Id")
@@ -205,6 +243,41 @@ namespace backend.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Antrakt.Models.Role", b =>
+                {
+                    b.Property<string>("Code")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("name");
+
+                    b.HasKey("Code");
+
+                    b.ToTable("roles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "Administrator",
+                            Name = "Администратор"
+                        },
+                        new
+                        {
+                            Code = "Cashier",
+                            Name = "Кассир"
+                        },
+                        new
+                        {
+                            Code = "Manager",
+                            Name = "Руководитель"
+                        });
+                });
+
             modelBuilder.Entity("Antrakt.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -223,7 +296,8 @@ namespace backend.Migrations
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
                         .HasColumnName("password_hash");
 
                     b.Property<string>("Role")
@@ -238,38 +312,38 @@ namespace backend.Migrations
                         .IsUnique()
                         .HasDatabaseName("users_login_key");
 
-                    b.ToTable("users", null, t =>
-                        {
-                            t.HasCheckConstraint("ck_users_role", "role IN ('Administrator','Cashier','Manager')");
-                        });
+                    b.HasIndex("Role")
+                        .HasDatabaseName("users_role_idx");
+
+                    b.ToTable("users", (string)null);
 
                     b.HasData(
                         new
                         {
                             Id = 1,
                             Login = "admin",
-                            PasswordHash = "!",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOH0jy0bFSieE855daLAH5bhqWyQhmeu3YzNbyXVelRf32sfiu2C53dn1q6pNOEsww==",
                             Role = "Administrator"
                         },
                         new
                         {
                             Id = 2,
                             Login = "cashier",
-                            PasswordHash = "!",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIPkWc/8VcAv8Pt3/ZV81m6dO9PMPi3EDlh74qjrYv0p6836RcquzMFq1Dp0szh4ig==",
                             Role = "Cashier"
                         },
                         new
                         {
                             Id = 3,
                             Login = "cashier2",
-                            PasswordHash = "!",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEMgYd2YimV7bPcDE3/N2z3aEOVUOIuWgKv0wEURi4zGg4Gs+urkd0H2xXTuWIqpCg==",
                             Role = "Cashier"
                         },
                         new
                         {
                             Id = 4,
                             Login = "manager",
-                            PasswordHash = "!",
+                            PasswordHash = "AQAAAAIAAYagAAAAECmEVtGLg6XFSu6wOyN28fMTVl1t5uUHoeLuf9fcsn0A8JR1alNUz6L8yWWoDaREAQ==",
                             Role = "Manager"
                         });
                 });
@@ -292,6 +366,23 @@ namespace backend.Migrations
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("Antrakt.Models.BookingStatus", null)
+                        .WithMany()
+                        .HasForeignKey("Status")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_bookings_booking_statuses_status");
+                });
+
+            modelBuilder.Entity("Antrakt.Models.User", b =>
+                {
+                    b.HasOne("Antrakt.Models.Role", null)
+                        .WithMany()
+                        .HasForeignKey("Role")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_users_roles_role");
                 });
 #pragma warning restore 612, 618
         }

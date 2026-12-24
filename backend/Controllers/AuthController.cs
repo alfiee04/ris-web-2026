@@ -23,7 +23,7 @@ public sealed class AuthController(AppDbContext db, IPasswordHasher<User> hasher
             return Unauthorized(new ProblemDetails{Status=401,Title="Неверный логин или пароль."});
         var login=dto.Login.Trim().ToLowerInvariant();
         var user=await db.Users.SingleOrDefaultAsync(u=>u.Login==login);
-        if(user is null||user.PasswordHash=="!")
+        if(user is null||DemoSeedHashes.IsUninitialized(user.PasswordHash))
             return Unauthorized(new ProblemDetails{Status=401,Title="Неверный логин или пароль."});
         var result=hasher.VerifyHashedPassword(user,user.PasswordHash,dto.Password);
         if(result==PasswordVerificationResult.Failed)

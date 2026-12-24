@@ -9,13 +9,15 @@ public static class DemoAccountInitializer
     {
         await using var scope=services.CreateAsyncScope();
         var db=scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        // Миграция создаёт четыре отключённые учебные записи без паролей.
-        // Только первый локальный запуск активирует их через Identity.
-        var accounts=await db.Users.Where(u=>u.PasswordHash=="!").ToListAsync();
+        // Справочные seed-хеши соответствуют случайным одноразовым паролям,
+        // которые не сохранены. Только Development активирует эти аккаунты.
+        // Существующие рабочие хеши не меняются при обновлении или рестарте.
+        var seedHashes=DemoSeedHashes.Values;
+        var accounts=await db.Users.Where(u=>u.PasswordHash=="!" || seedHashes.Contains(u.PasswordHash)).ToListAsync();
         if(accounts.Count==0)return;
         var password=configuration["Demo:Password"];
-        if(string.IsNullOrWhiteSpace(password)||password.Length<8)
-            throw new InvalidOperationException("Set Demo:Password (at least 8 characters) with dotnet user-secrets before the first run.");
+        if(string.IsNullOrWhiteSpace(password)||password.Length<8||password.Length>200)
+            throw new InvalidOperationException("Set Demo:Password (8 to 200 characters) with dotnet user-secrets before the first run.");
         var hasher=scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
         foreach(var user in accounts) user.PasswordHash=hasher.HashPassword(user,password);
         await db.SaveChangesAsync();
