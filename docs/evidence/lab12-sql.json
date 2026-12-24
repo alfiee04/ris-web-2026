@@ -1,0 +1,35 @@
+{
+  "booking": {
+    "id": 101,
+    "number": "BR-1001",
+    "title": "Сквозная проверка — джазовый концерт",
+    "status": "InProgress",
+    "assignee_user_id": 2
+  },
+  "hashes": [
+    {
+      "login": "admin",
+      "role": "Administrator",
+      "hash_length": 84,
+      "is_hash": true
+    },
+    {
+      "login": "cashier",
+      "role": "Cashier",
+      "hash_length": 84,
+      "is_hash": true
+    },
+    {
+      "login": "cashier2",
+      "role": "Cashier",
+      "hash_length": 84,
+      "is_hash": true
+    },
+    {
+      "login": "manager",
+      "role": "Manager",
+      "hash_length": 84,
+      "is_hash": true
+    }
+  ]
+}

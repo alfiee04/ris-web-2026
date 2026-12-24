@@ -1,0 +1,83 @@
+{
+  "results": [
+    [
+      {
+        "number": "BR-0001",
+        "title": "Бронь на вечер спектакля",
+        "status": "New",
+        "created_at": "2026-12-01T07:00:00.000Z"
+      }
+    ],
+    [
+      {
+        "number": "BR-0004",
+        "title": "Отменённая бронь на спектакль",
+        "event_name": "Вечерний спектакль",
+        "status": "Cancelled"
+      },
+      {
+        "number": "BR-0003",
+        "title": "Бронь на классический концерт",
+        "event_name": "Классический концерт",
+        "status": "Closed"
+      },
+      {
+        "number": "BR-0002",
+        "title": "Бронь на джазовый концерт",
+        "event_name": "Джазовый концерт",
+        "status": "InProgress"
+      },
+      {
+        "number": "BR-0001",
+        "title": "Бронь на вечер спектакля",
+        "event_name": "Вечерний спектакль",
+        "status": "New"
+      }
+    ],
+    [
+      {
+        "status": "Cancelled",
+        "count": "1"
+      },
+      {
+        "status": "Closed",
+        "count": "1"
+      },
+      {
+        "status": "InProgress",
+        "count": "1"
+      },
+      {
+        "status": "New",
+        "count": "1"
+      }
+    ],
+    [
+      {
+        "id": 1,
+        "number": "BR-0001",
+        "status": "New",
+        "cashier": null
+      },
+      {
+        "id": 2,
+        "number": "BR-0002",
+        "status": "InProgress",
+        "cashier": "cashier"
+      },
+      {
+        "id": 3,
+        "number": "BR-0003",
+        "status": "Closed",
+        "cashier": "cashier"
+      },
+      {
+        "id": 4,
+        "number": "BR-0004",
+        "status": "Cancelled",
+        "cashier": "cashier2"
+      }
+    ]
+  ],
+  "check": "PASS: SQLSTATE 23514, ck_bookings_status"
+}

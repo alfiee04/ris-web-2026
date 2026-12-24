@@ -1,0 +1,24 @@
+{
+  "created": {
+    "id": 100,
+    "number": "BR-1000",
+    "title": "Проверка сохранности",
+    "eventId": 1,
+    "description": "Учебная запись для проверки рестарта",
+    "status": "New",
+    "createdAt": "2026-12-24T00:21:24.1901479Z",
+    "createdByUserId": 1,
+    "assigneeUserId": null
+  },
+  "after_restart": {
+    "id": 100,
+    "number": "BR-1000",
+    "title": "Проверка сохранности",
+    "eventId": 1,
+    "description": "Учебная запись для проверки рестарта",
+    "status": "InProgress",
+    "createdAt": "2026-12-24T00:21:24.190147Z",
+    "createdByUserId": 1,
+    "assigneeUserId": 2
+  }
+}

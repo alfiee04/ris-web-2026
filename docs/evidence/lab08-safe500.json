@@ -1,0 +1,11 @@
+{
+  "http": 500,
+  "response": {
+    "title": "Внутренняя ошибка сервера.",
+    "status": 500
+  },
+  "server_log": [
+    "API error: POST /api/bookings; type=InvalidOperationException"
+  ],
+  "note": "Изолированная копия тега lab-08 с временным тестовым исключением. Изменение не входит в исходники."
+}

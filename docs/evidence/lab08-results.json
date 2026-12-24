@@ -1,0 +1,76 @@
+[
+  {
+    "test": "Пустой список",
+    "http": 200,
+    "response": []
+  },
+  {
+    "test": "Создание",
+    "http": 201,
+    "response": {
+      "id": 1,
+      "number": "BR-0001",
+      "title": "Бронь на джазовый концерт",
+      "eventId": 2,
+      "description": "Два билета рядом в партере",
+      "status": "New",
+      "createdAt": "2026-12-24T00:18:53.31219Z",
+      "createdByUserId": 1,
+      "assigneeUserId": null
+    }
+  },
+  {
+    "test": "Короткий заголовок",
+    "http": 400,
+    "response": {
+      "title": "Название должно содержать 5–80 символов.",
+      "status": 400
+    }
+  },
+  {
+    "test": "Не найдено",
+    "http": 404,
+    "response": {
+      "title": "Бронь не найдена.",
+      "status": 404
+    }
+  },
+  {
+    "test": "Без исполнителя",
+    "http": 409,
+    "response": {
+      "title": "Сначала назначьте кассира.",
+      "status": 409
+    }
+  },
+  {
+    "test": "Назначение",
+    "http": 200,
+    "response": {
+      "id": 1,
+      "number": "BR-0001",
+      "title": "Бронь на джазовый концерт",
+      "eventId": 2,
+      "description": "Два билета рядом в партере",
+      "status": "New",
+      "createdAt": "2026-12-24T00:18:53.31219Z",
+      "createdByUserId": 1,
+      "assigneeUserId": 2
+    }
+  },
+  {
+    "test": "В работу",
+    "http": 200,
+    "response": {
+      "id": 1,
+      "number": "BR-0001",
+      "title": "Бронь на джазовый концерт",
+      "eventId": 2,
+      "description": "Два билета рядом в партере",
+      "status": "InProgress",
+      "createdAt": "2026-12-24T00:18:53.31219Z",
+      "createdByUserId": 1,
+      "assigneeUserId": 2
+    }
+  }
+]

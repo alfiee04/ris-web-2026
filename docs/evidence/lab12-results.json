@@ -1,0 +1,117 @@
+{
+  "created": {
+    "id": 101,
+    "number": "BR-1001",
+    "title": "Сквозная проверка — джазовый концерт",
+    "eventId": 2,
+    "description": "Два места рядом; <script>alert(1)</script>",
+    "status": "New",
+    "createdAt": "2026-12-24T00:24:09.3087974Z",
+    "createdByUserId": 1,
+    "assigneeUserId": null
+  },
+  "assigned": {
+    "id": 101,
+    "number": "BR-1001",
+    "title": "Сквозная проверка — джазовый концерт",
+    "eventId": 2,
+    "description": "Два места рядом; <script>alert(1)</script>",
+    "status": "New",
+    "createdAt": "2026-12-24T00:24:09.308797Z",
+    "createdByUserId": 1,
+    "assigneeUserId": 2
+  },
+  "inProgress": {
+    "id": 101,
+    "number": "BR-1001",
+    "title": "Сквозная проверка — джазовый концерт",
+    "eventId": 2,
+    "description": "Два места рядом; <script>alert(1)</script>",
+    "status": "InProgress",
+    "createdAt": "2026-12-24T00:24:09.308797Z",
+    "createdByUserId": 1,
+    "assigneeUserId": 2
+  },
+  "afterRestart": {
+    "id": 101,
+    "number": "BR-1001",
+    "title": "Сквозная проверка — джазовый концерт",
+    "eventId": 2,
+    "description": "Два места рядом; <script>alert(1)</script>",
+    "status": "InProgress",
+    "createdAt": "2026-12-24T00:24:09.308797Z",
+    "createdByUserId": 1,
+    "assigneeUserId": 2
+  },
+  "requests": [
+    {
+      "test": "Гость не может создать",
+      "method": "POST",
+      "path": "/api/bookings",
+      "status": 401,
+      "response": null
+    },
+    {
+      "test": "Другой кассир не меняет чужую запись",
+      "method": "PATCH",
+      "path": "/api/bookings/101/status",
+      "status": 403,
+      "response": {
+        "title": "Доступ к чужой брони запрещён.",
+        "status": 403
+      }
+    },
+    {
+      "test": "Кассир не создаёт",
+      "method": "POST",
+      "path": "/api/bookings",
+      "status": 403,
+      "response": null
+    },
+    {
+      "test": "Кассир не просматривает чужую запись",
+      "method": "GET",
+      "path": "/api/bookings/101",
+      "status": 403,
+      "response": {
+        "title": "Доступ к чужой брони запрещён.",
+        "status": 403
+      }
+    },
+    {
+      "test": "Недопустимый переход",
+      "method": "PATCH",
+      "path": "/api/bookings/101/status",
+      "status": 409,
+      "response": {
+        "title": "Переход между данными статусами запрещён.",
+        "status": 409
+      }
+    },
+    {
+      "test": "Руководитель не назначает",
+      "method": "PATCH",
+      "path": "/api/bookings/101/assignee",
+      "status": 403,
+      "response": null
+    },
+    {
+      "test": "После перезапуска",
+      "method": "GET",
+      "path": "/api/bookings/101",
+      "status": 200,
+      "response": {
+        "id": 101,
+        "number": "BR-1001",
+        "title": "Сквозная проверка — джазовый концерт",
+        "eventId": 2,
+        "description": "Два места рядом; <script>alert(1)</script>",
+        "status": "InProgress",
+        "createdAt": "2026-12-24T00:24:09.308797Z",
+        "createdByUserId": 1,
+        "assigneeUserId": 2
+      }
+    }
+  ],
+  "xss": "Текст сохранён и отображён буквально в карточке, диалога не было."
+}
